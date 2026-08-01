@@ -61,6 +61,11 @@
                             <goal>shade</goal>
                         </goals>
                         <configuration>
+                            <!-- 主 artifact 保持瘦 jar，fat jar 作为 -all 分发件，供 SoCscan 干净依赖 -->
+                            <shadedArtifactAttached>true</shadedArtifactAttached>
+                            <shadedClassifierName>all</shadedClassifierName>
+                            <!-- 安装到本地仓库时保留完整 pom（含 CFR/Hutool 依赖），否则 SoCscan 拿不到传递依赖 -->
+                            <createDependencyReducedPom>false</createDependencyReducedPom>
                             <transformers>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                                     <mainClass>org.jd2m.Main</mainClass>

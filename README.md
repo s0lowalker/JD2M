@@ -1,5 +1,7 @@
 # JD2M — Java Decompile to Maven
 
+> JD2M 是 [SoCscan](https://github.com/s0lowalker/SoCscan)（字节码静态审计工具）的反编译引擎，独立发布以便复用。
+
 基于 CFR + ASM 的命令行 Java 反编译器，支持将 `.class` / `.jar` / `.war` / 目录反编译为可直接导入 IDE 的 Maven 项目，适配 CTF 逆向场景。
 
 ## 快速开始

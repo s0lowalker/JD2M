@@ -8,8 +8,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
+//把java源码中的unicode转义序列还原为可读的中文
 public class Unicode2CN {
 
+    //入口方法
     public static void toCN(File sourceFile) throws IOException {
         File aimFile = new File(sourceFile.getPath() + ".tmp");
         toCN(sourceFile, aimFile);
@@ -43,6 +45,7 @@ public class Unicode2CN {
         sb.append(str.substring(begin));
         return sb.toString();
     }
+
 
     private static boolean isHex(String str, int start, int end) {
         for (int i = start; i < end; i++) {
